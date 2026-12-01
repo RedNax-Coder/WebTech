@@ -15,37 +15,35 @@
 }
 
 /* === the canvas: four columns that fill the window (4.5) === */
+
 .doek {
+  display: grid;
+  grid-template-columns: 10% 24% 6% 1fr;
+  /* The first column has three rows: the rest (1fr), 7.5rem, and 18rem */
+  grid-template-rows: 1fr 7.5rem 18rem;
   height: 100svh;
   width: 100%;
-  display: flex;
   overflow: hidden;
 }
 
+/* Column 1: three rows */
 .rand {
-  width: 10%;
-  display: flex;
-  flex-direction: column;
+  grid-column: 1;
+  grid-row: 1 / 4; /* Ensures the container holds all three rows */
+  display: grid;
+  grid-template-rows: 1fr 7.5rem 18rem;
   background-color: var(--crème);
-  overflow: hidden; /* Cuts off the snippers outside the column */
+  overflow: hidden;
 }
 
-.breed {
-  width: 24%;
-}
-
-.blokken {
-  width: 6%;
-}
-
-.fijn {
-  flex: 1;
+/* Columns 2, 3, and 4: full height */
+.breed, .blokken, .fijn {
+  grid-row: 1 / -1;
 }
 
 /* === column 1: six dashes (8.3), bands and a corner (8.7) === */
 
 .snippers {
-  flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: space-around;
@@ -69,7 +67,6 @@
 .snippers span:nth-child(6) { transform: rotate(-20deg); }
 
 .banden {
-  height: 7.5rem;
   background: repeating-linear-gradient(
     to bottom,
     var(--marine) 0px 2.5rem,
@@ -78,7 +75,6 @@
 }
 
 .hoek {
-  height: 18rem;
   background: repeating-linear-gradient(
     135deg,
     var(--geel) 0px 6rem,
